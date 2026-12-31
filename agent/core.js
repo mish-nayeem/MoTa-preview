@@ -106,6 +106,8 @@ function normNumbers(s){
       if(c.k!=="frac")end=b;
     }
     if(end<0||!words)continue;
+    // "amar share 500 taka" is a share, not সাড়ে; and nobody says সাড়ে 500
+    if(frac&&!mul&&(cur>=100||/^share$/i.test(tk[sig[a]])))continue;
     const value=Math.round((total+(cur===null?0:cur+frac))*100)/100;
     if(!(value>0))continue;
     const next=sig[end+1]!=null?nwKey(tk[sig[end+1]]):"";
@@ -1525,7 +1527,7 @@ const allMentioned=texts=>(texts||[]).some(t=>ALL_EN.test(String(t))||ALL_BN.tes
 const MONEY_KINDS=["expense","earning","loan","transfer","project","project_cost"];
 // what "everything" is made of, for the preview
 const KIND_GROUPS=[["Earnings",["earning"],1],["Expenses",["micro","macro"],1],["Loans",["loanIn","loanOut"],1],["Transfers",["transfer"],1],["Projects and mess months",["project"],0],
-  ["Accounts",["account"],0],["EMIs",["emi"],0],["Budgets",["budget"],0],["Monthly repeats",["recurring"],0],["Savings goals",["goal"],0],["Students",["student"],0],["Business sales and costs",["sale","shopcost"],0]];
+  ["Accounts",["account"],0],["EMIs",["emi"],0],["Budgets",["budget"],0],["Monthly repeats",["recurring"],0],["Savings goals",["goal"],0],["Students",["student"],0],["Business sales and costs",["sale","shopcost","shopteam"],0]];
 function selectMany(intent,ctx,opt){
   const{entries,today}=ctx,texts=ctx.texts||[],f=[],all=!!(opt&&opt.all);
   let list=intent.target_type==="all"?entries.map(e=>({key:e.id,e,date:e.date||""})):targetsOf(intent.target_type,entries,intent);
